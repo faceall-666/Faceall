@@ -1,0 +1,109 @@
+/* ===== Board Rendering Styles ===== */
+/* Board is drawn on Canvas - these are supplementary styles */
+
+/* Pawn elements overlaid on board */
+.pawn {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+    z-index: 10;
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+}
+
+.pawn::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 8px;
+    height: 6px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+}
+
+.pawn.red { background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b); }
+.pawn.green { background: radial-gradient(circle at 35% 35%, #6ddb93, #1e8449); }
+.pawn.yellow { background: radial-gradient(circle at 35% 35%, #f9e154, #d4ac0d); }
+.pawn.blue { background: radial-gradient(circle at 35% 35%, #5dade2, #1f6da0); }
+
+.pawn:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    z-index: 15;
+}
+
+.pawn.movable {
+    animation: pawnPulse 0.8s ease-in-out infinite;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(245,197,24,0.6), 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.pawn.selected {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 20px rgba(245,197,24,0.8), 0 3px 8px rgba(0,0,0,0.4);
+    z-index: 20;
+}
+
+.pawn.in-home {
+    width: 22px;
+    height: 22px;
+    border-width: 1.5px;
+}
+
+.pawn.in-home::after {
+    top: 2px;
+    left: 4px;
+    width: 6px;
+    height: 5px;
+}
+
+/* Capture effect */
+.pawn.captured {
+    animation: capturedEffect 0.6s ease-out;
+}
+
+/* Home arrival effect */
+.pawn.arrived {
+    animation: arrivedEffect 0.5s ease-out;
+}
+
+/* Stacked pawns indicator */
+.pawn-stack-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid white;
+    pointer-events: none;
+}
+
+@keyframes pawnPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(245,197,24,0.4), 0 3px 8px rgba(0,0,0,0.4); }
+    50% { box-shadow: 0 0 20px rgba(245,197,24,0.8), 0 3px 8px rgba(0,0,0,0.4); }
+}
+
+@keyframes capturedEffect {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes arrivedEffect {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.4); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}

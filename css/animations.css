@@ -1,0 +1,76 @@
+/* ===== Global Animations ===== */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes confetti {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-200px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes starBurst {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+    100% { transform: scale(2) rotate(360deg); opacity: 0; }
+}
+
+/* Pawn movement along path */
+@keyframes moveStep {
+    0% { transform: translate(-50%, -50%) translateY(0); }
+    40% { transform: translate(-50%, -50%) translateY(-12px); }
+    100% { transform: translate(-50%, -50%) translateY(0); }
+}
+
+/* Star particles for captures */
+.capture-particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.capture-particle .star {
+    font-size: 20px;
+    animation: confetti 0.8s ease-out forwards;
+}
+
+/* Screen transitions */
+.screen {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Board entrance */
+.board-wrapper {
+    animation: scaleIn 0.5s ease-out;
+}
+
+/* Dice area entrance */
+.dice-area {
+    animation: slideUp 0.4s ease-out 0.2s both;
+}

@@ -1,0 +1,378 @@
+/* ===== Global Styles - Jawaker-inspired Theme ===== */
+:root {
+    --bg-primary: #1a0a2e;
+    --bg-secondary: #16082b;
+    --bg-card: #2d1b4e;
+    --accent-gold: #f5c518;
+    --accent-gold-dark: #c9a200;
+    --text-primary: #ffffff;
+    --text-secondary: #b8a9d4;
+    --text-muted: #7a6b9a;
+
+    --red: #e74c3c;
+    --red-light: #ff6b6b;
+    --red-dark: #c0392b;
+    --green: #27ae60;
+    --green-light: #6ddb93;
+    --green-dark: #1e8449;
+    --yellow: #f1c40f;
+    --yellow-light: #f9e154;
+    --yellow-dark: #d4ac0d;
+    --blue: #2980b9;
+    --blue-light: #5dade2;
+    --blue-dark: #1f6da0;
+
+    --board-bg: #f5e6ca;
+    --board-border: #8b6914;
+    --cell-border: #c4a96a;
+    --safe-zone: #ffd700;
+
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+    --shadow-md: 0 4px 15px rgba(0,0,0,0.3);
+    --shadow-glow: 0 0 20px rgba(245,197,24,0.3);
+
+    --font-main: 'Cairo', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-primary);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(45,27,78,0.8) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(45,27,78,0.6) 0%, transparent 50%),
+        linear-gradient(180deg, #1a0a2e 0%, #0d0520 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#app {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ===== Screens ===== */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ===== Start Screen ===== */
+#start-screen {
+    justify-content: center;
+    gap: 50px;
+    padding: 40px 20px;
+}
+
+.logo-container {
+    text-align: center;
+}
+
+.logo-icon {
+    font-size: 80px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(245,197,24,0.5));
+}
+
+.game-title {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    text-shadow: 0 3px 10px rgba(245,197,24,0.4);
+    margin-top: 10px;
+}
+
+.game-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.menu-container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(245,197,24,0.15);
+}
+
+.player-select {
+    margin-bottom: 25px;
+}
+
+.player-select label {
+    display: block;
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.player-options {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.player-count-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    border: 2px solid rgba(245,197,24,0.3);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.player-count-btn:hover {
+    border-color: var(--accent-gold);
+    background: rgba(245,197,24,0.1);
+}
+
+.player-count-btn.active {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 20px rgba(245,197,24,0.4);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+    color: var(--bg-primary);
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(245,197,24,0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245,197,24,0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ===== Game Screen ===== */
+#game-screen {
+    padding: 10px;
+    gap: 8px;
+}
+
+/* ===== Players Info Bar ===== */
+.players-info {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    flex-wrap: wrap;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    font-size: 13px;
+}
+
+.player-info.active {
+    border-color: var(--accent-gold);
+    background: rgba(245,197,24,0.1);
+    box-shadow: 0 0 15px rgba(245,197,24,0.2);
+}
+
+.player-info.finished {
+    opacity: 0.4;
+}
+
+.player-info[data-player="0"] .player-avatar { background: var(--red); }
+.player-info[data-player="1"] .player-avatar { background: var(--green); }
+.player-info[data-player="2"] .player-avatar { background: var(--yellow); }
+.player-info[data-player="3"] .player-avatar { background: var(--blue); }
+
+.player-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.player-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.player-home-count {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ===== Board ===== */
+.board-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    aspect-ratio: 1;
+}
+
+#game-board {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(139,105,20,0.2);
+}
+
+.pawns-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ===== Turn Indicator ===== */
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.turn-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    transition: background 0.3s ease;
+}
+
+/* ===== Dice Area ===== */
+.dice-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* ===== Win Overlay ===== */
+.win-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.win-overlay.hidden {
+    display: none;
+}
+
+.win-content {
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 40px;
+    border: 2px solid var(--accent-gold);
+    box-shadow: var(--shadow-glow);
+    max-width: 350px;
+    width: 90%;
+}
+
+.win-trophy {
+    font-size: 80px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.win-content h2 {
+    font-size: 36px;
+    color: var(--accent-gold);
+    margin: 15px 0 10px;
+}
+
+.win-content p {
+    color: var(--text-secondary);
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* ===== Toast Messages ===== */
+.game-toast {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(245,197,24,0.2);
+    z-index: 50;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+}
+
+.game-toast.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+    pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .game-title { font-size: 42px; }
+    .logo-icon { font-size: 60px; }
+    .players-info { gap: 4px; }
+    .player-info { padding: 4px 8px; font-size: 11px; }
+    .player-name { display: none; }
+}
