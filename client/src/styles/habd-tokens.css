@@ -1,0 +1,141 @@
+/* ═══════════════════════════════════════════════════
+   HABD Design Tokens
+   Dark shell + warm board game feel
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Shell / Background ─── */
+  --habd-shell: #0A1628;
+  --habd-shell-light: #122040;
+  --habd-shell-border: #1A3060;
+
+  /* ─── Navy Theme ─── */
+  --habd-navy: #0F1D32;
+  --habd-navy-light: #1A2D4A;
+  --habd-navy-dark: #080F1A;
+
+  /* ─── Board Surface ─── */
+  --habd-board-bg: #C4A265;
+  --habd-board-light: #D4B878;
+  --habd-board-dark: #A08040;
+  --habd-board-border: #8A6A30;
+  --habd-board-cell: #E8D8B0;
+  --habd-board-cell-alt: #DCC898;
+
+  /* ─── Seat Colors ─── */
+  --habd-blue: #3B78B8;
+  --habd-blue-light: #5A9AD8;
+  --habd-blue-dark: #2A5A8A;
+  --habd-blue-bg: #1A3050;
+  --habd-blue-surface: #2A5080;
+
+  --habd-red: #C83030;
+  --habd-red-light: #E04848;
+  --habd-red-dark: #A02020;
+  --habd-red-bg: #401515;
+  --habd-red-surface: #802020;
+
+  --habd-green: #2E8B4E;
+  --habd-green-light: #3EAB6E;
+  --habd-green-dark: #1E6B3E;
+  --habd-green-bg: #0A2A18;
+  --habd-green-surface: #1E5030;
+
+  --habd-gold: #D4960A;
+  --habd-gold-light: #E8B030;
+  --habd-gold-dark: #B07808;
+  --habd-gold-bg: #2A2008;
+  --habd-gold-surface: #6A5010;
+
+  --habd-purple: #8B5CF6;
+  --habd-purple-light: #A78BFA;
+  --habd-purple-dark: #6D3ED8;
+  --habd-purple-bg: #1A1040;
+  --habd-purple-surface: #4A2890;
+
+  --habd-orange: #FF8C00;
+  --habd-orange-light: #FFA830;
+  --habd-orange-dark: #D07000;
+  --habd-orange-bg: #301A00;
+  --habd-orange-surface: #805000;
+
+  /* ─── Accent ─── */
+  --habd-accent: #FFD700;
+  --habd-accent-dim: #AA9000;
+
+  /* ─── Text ─── */
+  --habd-text: #FFFFFF;
+  --habd-text-dim: #8899AA;
+  --habd-text-muted: #556677;
+  --habd-text-dark: #1A1A1A;
+
+  /* ─── Overlays ─── */
+  --habd-overlay: rgba(0, 0, 0, 0.6);
+  --habd-overlay-heavy: rgba(0, 0, 0, 0.8);
+  --habd-glass: rgba(10, 22, 40, 0.85);
+  --habd-glass-light: rgba(10, 22, 40, 0.65);
+
+  /* ─── Typography ─── */
+  --font-display: 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 900;
+
+  /* ─── Font Sizes ─── */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 28px;
+
+  /* ─── Spacing ─── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ─── Border Radius ─── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ─── Shadows ─── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow-blue: 0 0 12px rgba(59, 120, 184, 0.5);
+  --shadow-glow-gold: 0 0 12px rgba(212, 150, 10, 0.5);
+
+  /* ─── Durations ─── */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-dice: 800ms;
+
+  /* ─── Z-Index Scale ─── */
+  --z-board: 1;
+  --z-pieces: 10;
+  --z-seats: 20;
+  --z-dice: 30;
+  --z-bubbles: 40;
+  --z-commentary: 50;
+  --z-overlay: 100;
+  --z-popup: 200;
+  --z-toast: 300;
+
+  /* ─── Safe Areas ─── */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
